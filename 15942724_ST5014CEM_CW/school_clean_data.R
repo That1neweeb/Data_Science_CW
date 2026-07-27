@@ -35,7 +35,6 @@ schools_clean <- schools_raw %>%
     school_name = SCHNAME,
     postcode = PCODE,
     lea_code = LEA,
-    county = county,
     academic_year = academic_year,
     total_pupils = TOTPUPS,
     att8_score = ATT8SCR

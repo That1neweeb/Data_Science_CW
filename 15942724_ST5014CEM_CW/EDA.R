@@ -190,7 +190,7 @@ ggsave(paste0(plot_dir, "barchart_speeds_norfolk_suffolk.png"), plot = p_bar_spe
 school_clean <- read_csv("~/Projects/Data science/cleaned_datasets/school_clean.csv") 
 
 school_table <- school_clean %>% 
-  inner_join(postcode_lookup %>% select(postcode,town_name),by = "postcode")
+  inner_join(postcode_lookup %>% select(postcode,town_name,county),by = "postcode")
 
 ggplot(school_table, aes(x = reorder(town_name, att8_score, FUN = median),
                       y = att8_score,

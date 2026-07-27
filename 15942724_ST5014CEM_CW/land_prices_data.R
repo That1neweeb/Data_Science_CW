@@ -57,31 +57,6 @@ house_clean <- house_clean %>%
     year,
     month
   )
+
 #in 3nf form
 write_csv(house_clean,"~/Projects/Data science/cleaned_datasets/house_clean.csv")
-
-#--- scoring
-filtered_transactions <- transactions %>%
-  filter(town_city %in% toupper(main_towns))
-
-land_summary <- filtered_transactions %>%
-  group_by(town_city) %>%
-  summarise(
-    avg_price = mean(price, na.rm = TRUE),
-    transaction_count = n(),
-    median_price = median(price, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-view(land_summary)
-
-land_summary <- land_summary %>%
-  mutate(
-    affordability_score = round(
-      10 * (max(avg_price) - avg_price) /
-        (max(avg_price) - min(avg_price)),
-      2
-    )
-  )
-
-write_csv(land_summary,"~/Documents/land_clean.csv")

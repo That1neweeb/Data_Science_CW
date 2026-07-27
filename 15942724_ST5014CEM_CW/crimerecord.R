@@ -34,6 +34,8 @@ crime_clean <- crime_records %>%
     month_num = as.integer(substr(month, 6, 7))
   )
 
+crime_clean <- crime_clean %>%
+  select(-`LSOA name`)
 
 #in 3nf form
 write_csv(crime_clean,"~/Projects/Data science/cleaned_datasets/crime_cleaned.csv")
@@ -46,19 +48,3 @@ cleaned_crimeRec <- crime_clean %>%
     postcode_lookup %>% distinct(lsoa_code, town_name),
     by = "lsoa_code"
   ) 
-
-
-#-------scoring
-library(scales)
-
-crime_score <- cleaned_crimeRec %>% 
-  group_by(town_name) %>% 
-  summarise(crime_count = n(),
-            .groups = "drop"
-            ) %>% 
-  mutate(
-    crime_score = 10 - rescale(crime_count, to = c(0,9))
-    )
-view(crime_score)  
-  
-
